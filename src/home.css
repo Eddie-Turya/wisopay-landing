@@ -19,7 +19,7 @@
   --w-r-lg: 28px;
   --w-r-md: 20px;
   --w-r-sm: 14px;
-  --w-font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --w-font: 'Bricolage Grotesque', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 body { font-family: var(--w-font); background: var(--w-paper); color: var(--w-ink); }
