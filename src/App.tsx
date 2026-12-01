@@ -3,7 +3,8 @@ import { startAnalytics, trackPageview } from './analytics'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react'
 import './App.css'
-import Home, { SiteNav, SiteFooter } from './Home'
+import Home, { SiteNav, SiteFooter, ProductsPage, PaymentMethodsPage, HowItWorksPage, PricingPage, DevelopersPage } from './Home'
+import './pages.css'
 import { DocsPage, ContactPage, CodeBlock } from './pages'
 
 // ─── Sandbox Page ─────────────────────────────────────────────────────────────
@@ -252,6 +253,11 @@ export default function App() {
       <div key={pathname} className="w-route">
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/payment-methods" element={<PaymentMethodsPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/developers" element={<DevelopersPage />} />
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/sandbox" element={<SandboxPage />} />
         <Route path="/contact" element={<ContactPage />} />

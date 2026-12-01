@@ -51,12 +51,18 @@ function CountUp({ to, prefix = '', duration = 1400 }: { to: number; prefix?: st
 
 // ─── Nav ─────────────────────────────────────────────────────────────────────
 
+/** In-app pages change without a reload; outside links and /page#section load normally. */
+function NavLink({ href, children, ...rest }: { href: string; children: React.ReactNode } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return href.startsWith('/') && !href.includes('#')
+    ? <Link to={href} {...rest}>{children}</Link>
+    : <a href={href} {...rest}>{children}</a>
+}
+
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const home = pathname === '/'
-  const anchor = (id: string) => (home ? `#${id}` : `/#${id}`)
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 24)
@@ -68,11 +74,11 @@ export function SiteNav() {
   useEffect(() => setOpen(false), [pathname])
 
   const links = [
-    { label: 'Products', href: anchor('products') },
-    { label: 'Payment methods', href: anchor('methods') },
-    { label: 'How it works', href: anchor('how') },
-    { label: 'Pricing', href: anchor('pricing') },
-    { label: 'Developers', href: anchor('developers') },
+    { label: 'Products', href: '/products' },
+    { label: 'Payment methods', href: '/payment-methods' },
+    { label: 'How it works', href: '/how-it-works' },
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Developers', href: '/developers' },
   ]
 
   const [menu, setMenu] = useState<string | null>(null)
@@ -82,14 +88,14 @@ export function SiteNav() {
   const menus: { label: string; href: string; items: MenuItem[] }[] = [
     { ...links[0], items: TOOLS.map(t => ({ title: t.name, text: t.tag, href: t.href })) },
     { ...links[1], items: [
-      ...NETWORKS.map(n => ({ title: n.name, text: `${n.by} · Tanzania`, href: anchor('methods'), logo: n.logo })),
-      { title: 'M-PESA Kenya', text: 'Early access', href: anchor('methods'), logo: mpesa },
+      ...NETWORKS.map(n => ({ title: n.name, text: `${n.by} · Tanzania`, href: '/payment-methods', logo: n.logo })),
+      { title: 'M-PESA Kenya', text: 'Early access', href: '/payment-methods', logo: mpesa },
     ] },
-    { ...links[2], items: STEPS.map((st, i) => ({ title: `${i + 1}. ${st.t}`, text: st.d, href: anchor('how') })) },
+    { ...links[2], items: STEPS.map((st, i) => ({ title: `${i + 1}. ${st.t}`, text: st.d, href: '/how-it-works' })) },
     { ...links[3], items: [
-      { title: 'Sandbox', text: 'Test keys to build with, before real money', href: anchor('pricing') },
-      { title: 'wisopay', text: '2% per successful payment', href: anchor('pricing') },
-      { title: 'Enterprise', text: 'High volumes or specific compliance needs', href: anchor('pricing') },
+      { title: 'Sandbox', text: 'Test keys to build with, before real money', href: '/pricing' },
+      { title: 'wisopay', text: '2% per successful payment', href: '/pricing' },
+      { title: 'Enterprise', text: 'High volumes or specific compliance needs', href: '/pricing' },
     ] },
     { ...links[4], items: [
       { title: 'API docs', text: 'Create payments, refunds and payouts', href: '/docs' },
@@ -121,17 +127,17 @@ export function SiteNav() {
               onFocus={() => setMenu(m.label)}
               onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(null) }}
             >
-              <a href={m.href} className="w-nav__top" aria-haspopup="true" aria-expanded={menu === m.label} onClick={() => setMenu(null)}>
+              <NavLink href={m.href} className="w-nav__top" aria-haspopup="true" aria-expanded={menu === m.label} onClick={() => setMenu(null)}>
                 {m.label}<ChevronDown size={14} aria-hidden="true" />
-              </a>
+              </NavLink>
               {menu === m.label && (
                 <div className="w-nav__drop">
                   <div className="w-nav__panel">
                     {m.items.map(item => (
-                      <a key={item.title} href={item.href} onClick={() => setMenu(null)}>
+                      <NavLink key={item.title} href={item.href} onClick={() => setMenu(null)}>
                         {item.logo && <img src={item.logo} alt="" />}
                         <span><strong>{item.title}</strong><small>{item.text}</small></span>
-                      </a>
+                      </NavLink>
                     ))}
                   </div>
                 </div>
@@ -150,7 +156,7 @@ export function SiteNav() {
       </div>
       {open && (
         <div className="w-nav__sheet">
-          {links.map(l => <a key={l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
+          {links.map(l => <NavLink key={l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</NavLink>)}
           <Link to="/docs">Docs</Link>
           <Link to="/sandbox">Sandbox</Link>
           <Link to="/contact">Contact</Link>
@@ -682,8 +688,6 @@ function Cta() {
 // ─── Footer ──────────────────────────────────────────────────────────────────
 
 export function SiteFooter() {
-  const { pathname } = useLocation()
-  const anchor = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`)
   return (
     <footer className="w-foot">
       <div className="w-wrap">
@@ -696,16 +700,16 @@ export function SiteFooter() {
           <div className="w-foot__cols">
             <div>
               <h4>Product</h4>
-              <a href={anchor('products')}>Overview</a>
-              <a href={anchor('methods')}>Payment methods</a>
-              <a href={anchor('pricing')}>Pricing</a>
+              <Link to="/products">Overview</Link>
+              <Link to="/payment-methods">Payment methods</Link>
+              <Link to="/pricing">Pricing</Link>
               <a href={PORTAL}>Merchant portal</a>
             </div>
             <div>
               <h4>Developers</h4>
               <Link to="/docs">API reference</Link>
               <Link to="/sandbox">Sandbox</Link>
-              <a href={anchor('developers')}>Webhooks</a>
+              <a href="/docs#webhooks">Webhooks</a>
               <a href={PORTAL}>API keys</a>
             </div>
             <div>
@@ -728,7 +732,8 @@ export function SiteFooter() {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-export default function Home() {
+/** Reveals [data-w-reveal] blocks as they scroll into view, and honours a #section in the address. */
+function useSectionReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('[data-w-reveal], [data-w-stagger], [data-w-watch]')
     const obs = new IntersectionObserver(entries => {
@@ -742,6 +747,10 @@ export default function Home() {
     }
     return () => obs.disconnect()
   }, [])
+}
+
+export default function Home() {
+  useSectionReveal()
 
   return (
     <main className="w-page">
@@ -755,5 +764,71 @@ export default function Home() {
       <Developers />
       <Cta />
     </main>
+  )
+}
+
+// ─── Section pages (header items) ────────────────────────────────────────────
+
+function SectionPage({ title, lead, children }: { title: string; lead: string; children: React.ReactNode }) {
+  useSectionReveal()
+  useEffect(() => {
+    const before = document.title
+    document.title = `${title} · WisoPay`
+    return () => { document.title = before }
+  }, [title])
+  return (
+    <main className="w-page p-page w-subpage">
+      <section className="p-hero">
+        <div className="w-wrap p-hero__inner">
+          <h1 className="w-h1">{title}</h1>
+          <p className="p-hero__lead">{lead}</p>
+        </div>
+      </section>
+      {children}
+      <Cta />
+    </main>
+  )
+}
+
+export function ProductsPage() {
+  return (
+    <SectionPage title="Products" lead="Collect through the API, a payment link or a USSD push. Everything pays into one balance.">
+      <Overview />
+      <Tools />
+      <Features />
+    </SectionPage>
+  )
+}
+
+export function PaymentMethodsPage() {
+  return (
+    <SectionPage title="Payment methods" lead={'M\u2011Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania. Kenya (M\u2011PESA) is in early access.'}>
+      <Methods />
+    </SectionPage>
+  )
+}
+
+export function HowItWorksPage() {
+  return (
+    <SectionPage title="How it works" lead="Three steps from a new account to money in your balance.">
+      <How />
+    </SectionPage>
+  )
+}
+
+export function PricingPage() {
+  return (
+    <SectionPage title="Pricing" lead="Build in the sandbox first, then pay per successful payment.">
+      <Pricing />
+      <FeeBearer />
+    </SectionPage>
+  )
+}
+
+export function DevelopersPage() {
+  return (
+    <SectionPage title="Developers" lead="A REST API, signed webhooks and a sandbox to test in.">
+      <Developers />
+    </SectionPage>
   )
 }

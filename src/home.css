@@ -541,3 +541,10 @@ body { font-family: var(--w-font); background: var(--w-paper); color: var(--w-in
 .w-nav__panel small { font-size: 12.5px; line-height: 1.4; color: #6b7080; }
 @keyframes w-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .w-nav__panel { animation: none; } .w-nav__top svg { transition: none; } }
+
+/* ── Section pages ───────────────────────────────── */
+.w-subpage .p-hero { padding-bottom: 40px; }
+/* the page title already says it: no repeated label, less space under the title */
+.w-subpage .p-hero + .w-sec { padding-top: 24px; }
+.w-subpage .p-hero + .w-sec .w-head > .w-pill,
+.w-subpage .p-hero + .w-sec .w-darkbox .w-head > .w-pill { display: none; }
