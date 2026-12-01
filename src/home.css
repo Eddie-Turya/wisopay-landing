@@ -548,3 +548,5 @@ body { font-family: var(--w-font); background: var(--w-paper); color: var(--w-in
 .w-subpage .p-hero + .w-sec { padding-top: 24px; }
 .w-subpage .p-hero + .w-sec .w-head > .w-pill,
 .w-subpage .p-hero + .w-sec .w-darkbox .w-head > .w-pill { display: none; }
+/* an odd last payment method sits centred under the pairs */
+@media (min-width: 641px) { .w-methods > .w-method:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); } }

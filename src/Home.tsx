@@ -321,10 +321,11 @@ function Overview() {
     <section className="w-sec w-sec--mist" id="products">
       <div className="w-wrap">
         <div className="w-head" data-w-reveal>
-          <h2 className="w-h2">Four networks, one account.</h2>
+          <h2 className="w-h2">Every wallet, one account.</h2>
           <p className="w-lead">
             One WisoPay account and your customers pay with the wallet already on their phone.
-            Every payment lands in a single balance, and settlements go to your account in TZS.
+            In Tanzania every payment lands in a single balance, and settlements go to your account in TZS.
+            Kenya (M-PESA, in shillings) is in early access.
           </p>
         </div>
 
@@ -346,8 +347,8 @@ function Overview() {
           <article className="w-tile">
             <div className="w-tile__art w-tile__art--dark">
               <div className="w-stat">
-                <b><CountUp to={4} duration={900} /></b>
-                <span>mobile money networks<br />in Tanzania</span>
+                <b><CountUp to={5} duration={900} /></b>
+                <span>mobile money networks<br />in Tanzania and Kenya</span>
               </div>
               <div className="w-ring" aria-hidden="true">
                 <svg viewBox="0 0 120 120">
@@ -457,7 +458,7 @@ function Features() {
       <div className="w-wrap w-feat">
         <div className="w-feat__copy" data-w-reveal>
           <span className="w-pill w-pill--yellow">Features</span>
-          <h2 className="w-h2 w-h2--left">Collecting mobile money in Tanzania has never been this simple.</h2>
+          <h2 className="w-h2 w-h2--left">Collecting mobile money has never been this simple.</h2>
           <ul className="w-ticks" data-w-stagger>
             <li>Signed webhooks (HMAC-SHA256) the moment a payment completes or fails.</li>
             <li>Idempotency keys so a retry never charges a customer twice.</li>
@@ -538,7 +539,7 @@ function Pricing() {
 
           <article className="w-price w-price--hero">
             <h3>wisopay</h3>
-            <p className="w-price__desc">Collect from every mobile wallet in Tanzania with one account.</p>
+            <p className="w-price__desc">Collect from every mobile wallet in Tanzania with one account. Kenya, in early access, adds the operator’s fee.</p>
             <div className="w-price__amt">2 %</div>
             <p className="w-price__unit">per successful payment</p>
             <FeeBearer />
@@ -583,7 +584,7 @@ function Methods() {
           <div className="w-head w-head--light">
             <span className="w-pill w-pill--yellow">Payment methods</span>
             <h2 className="w-h2">Every mobile wallet,<br />one account.</h2>
-            <p className="w-lead">WisoPay connects to all four mobile money networks in Tanzania, from Dar es Salaam to Kigoma.</p>
+            <p className="w-lead">All four mobile money networks in Tanzania, from Dar es Salaam to Kigoma, plus M-PESA in Kenya (early access).</p>
           </div>
           <div className="w-methods" data-w-stagger>
             {NETWORKS.map(n => (
@@ -593,6 +594,11 @@ function Methods() {
                 <span className="w-method__go"><ArrowRight size={18} /></span>
               </a>
             ))}
+            <Link to="/contact" className="w-method">
+              <img src={mpesa} alt="" />
+              <div><strong>M-PESA Kenya</strong><small>Early access · ask us</small></div>
+              <span className="w-method__go"><ArrowRight size={18} /></span>
+            </Link>
           </div>
           <div className="w-center">
             <a href={SIGNUP} className="w-btn w-btn--white">Create an account</a>
@@ -694,7 +700,7 @@ export function SiteFooter() {
         <div className="w-foot__top">
           <div className="w-foot__brand">
             <Link to="/" className="w-logo w-logo--light"><img src="/logo.png" alt="" /><span>wisopay</span></Link>
-            <p>Mobile money payments for Tanzania. M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in one account.</p>
+            <p>Mobile money payments for Tanzania and Kenya. M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania; M-PESA in Kenya (early access).</p>
             <a href={SIGNUP} className="w-btn w-btn--lime">Create an account</a>
           </div>
           <div className="w-foot__cols">
