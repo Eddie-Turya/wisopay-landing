@@ -336,7 +336,7 @@ function Overview() {
             <a href={SIGNUP} className="w-btn w-btn--white">Create an account</a>
           </div>
           <ul className="w-ticks w-ticks--light" data-w-stagger>
-            <li>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa.</li>
+            <li>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania; M-PESA in Kenya (early access).</li>
             <li>Collect through the API, a payment link or a USSD push from the portal.</li>
             <li>Signed webhooks the moment a payment completes.</li>
             <li>Settlement to your merchant wallet, tracked in the portal.</li>
@@ -359,7 +359,7 @@ function Overview() {
               </div>
             </div>
             <h3>Mobile money, every network</h3>
-            <p>M-Pesa, Airtel Money, Mixx by Yas, HaloPesa: your customers pay with what they already carry.</p>
+            <p>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania, M-PESA in Kenya (early access): your customers pay with what they already carry.</p>
           </article>
 
           <article className="w-tile">
@@ -430,7 +430,7 @@ function Tools() {
         <div className="w-head" data-w-reveal>
           <span className="w-pill w-pill--yellow">Ways to collect</span>
           <h2 className="w-h2">Pick how you sell.<br />WisoPay collects for you.</h2>
-          <p className="w-lead">Every channel pays into the same balance, with the same fee and the same settlement.</p>
+          <p className="w-lead">In Tanzania every channel pays into the same balance, with the same fee and the same settlement.</p>
         </div>
         <div className="w-tools" data-w-stagger>
           {TOOLS.map(t => (
@@ -547,7 +547,8 @@ function Pricing() {
             <ul className="w-ticks w-ticks--dot">
               <li>You choose who pays the fee: you or your customer</li>
               <li>No monthly fee, no setup fee</li>
-              <li>M-Pesa, Airtel Money, Mixx by Yas, HaloPesa</li>
+              <li>M-Pesa, Airtel Money, Mixx by Yas, HaloPesa (Tanzania)</li>
+              <li>M-PESA Kenya in early access</li>
               <li>API, payment links and USSD push</li>
               <li>Signed webhooks and idempotency keys</li>
               <li>Settlement to your merchant wallet</li>
@@ -798,7 +799,7 @@ function SectionPage({ title, lead, children }: { title: string; lead: string; c
 
 export function ProductsPage() {
   return (
-    <SectionPage title="Products" lead="Collect through the API, a payment link or a USSD push. Everything pays into one balance.">
+    <SectionPage title="Products" lead="Collect in Tanzania through the API, a payment link or a USSD push, all into one balance. Kenya (M-PESA) is in early access.">
       <Overview />
       <Tools />
       <Features />
