@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import {
+import { ChevronDown,
   ArrowRight, Check, Menu, X, Smartphone, Link2, Zap, Bell, ShieldCheck, Code2,
   LayoutDashboard, ArrowLeftRight, Wallet, BarChart3, Users, KeyRound, Webhook,
   Split, Calendar, Copy,
@@ -14,6 +14,8 @@ import './home.css'
 const PORTAL = 'https://portal.wisopay.io'
 const SIGNUP = `${PORTAL}/signup`
 const LOGIN = `${PORTAL}/login`
+
+type MenuItem = { title: string; text: string; href: string; logo?: string }
 
 const NETWORKS = [
   { name: 'M-Pesa', by: 'Vodacom', logo: mpesa },
@@ -73,6 +75,35 @@ export function SiteNav() {
     { label: 'Developers', href: anchor('developers') },
   ]
 
+  const [menu, setMenu] = useState<string | null>(null)
+  useEffect(() => setMenu(null), [pathname])
+
+  // Desktop dropdowns: what each header item holds. Phones use the menu button instead.
+  const menus: { label: string; href: string; items: MenuItem[] }[] = [
+    { ...links[0], items: TOOLS.map(t => ({ title: t.name, text: t.tag, href: t.href })) },
+    { ...links[1], items: [
+      ...NETWORKS.map(n => ({ title: n.name, text: `${n.by} · Tanzania`, href: anchor('methods'), logo: n.logo })),
+      { title: 'M-PESA Kenya', text: 'Early access', href: anchor('methods'), logo: mpesa },
+    ] },
+    { ...links[2], items: STEPS.map((st, i) => ({ title: `${i + 1}. ${st.t}`, text: st.d, href: anchor('how') })) },
+    { ...links[3], items: [
+      { title: 'Sandbox', text: 'Test keys to build with, before real money', href: anchor('pricing') },
+      { title: 'wisopay', text: '2% per successful payment', href: anchor('pricing') },
+      { title: 'Enterprise', text: 'High volumes or specific compliance needs', href: anchor('pricing') },
+    ] },
+    { ...links[4], items: [
+      { title: 'API docs', text: 'Create payments, refunds and payouts', href: '/docs' },
+      { title: 'Sandbox', text: 'Try the API without real money', href: '/sandbox' },
+      { title: 'Get API keys', text: 'In your merchant portal', href: `${PORTAL}/developers` },
+    ] },
+    { label: 'Docs', href: '/docs', items: [
+      { title: 'Authentication', text: 'API keys and headers', href: '/docs#authentication' },
+      { title: 'Create a payment', text: 'Mobile money and card', href: '/docs#create-payment' },
+      { title: 'Webhooks', text: 'Know when a payment completes', href: '/docs#webhooks' },
+      { title: 'Errors', text: 'What each error means', href: '/docs#errors' },
+    ] },
+  ]
+
   return (
     <header className={`w-nav ${scrolled || !home ? 'w-nav--scrolled' : ''}`}>
       <div className="w-nav__bar">
@@ -80,9 +111,33 @@ export function SiteNav() {
           <img src="/logo.png" alt="" />
           <span>wisopay</span>
         </Link>
-        <nav className="w-nav__links">
-          {links.map(l => <a key={l.label} href={l.href}>{l.label}</a>)}
-          <Link to="/docs">Docs</Link>
+        <nav className="w-nav__links" onKeyDown={e => { if (e.key === 'Escape') setMenu(null) }}>
+          {menus.map(m => (
+            <div
+              key={m.label}
+              className="w-nav__item"
+              onMouseEnter={() => setMenu(m.label)}
+              onMouseLeave={() => setMenu(null)}
+              onFocus={() => setMenu(m.label)}
+              onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(null) }}
+            >
+              <a href={m.href} className="w-nav__top" aria-haspopup="true" aria-expanded={menu === m.label} onClick={() => setMenu(null)}>
+                {m.label}<ChevronDown size={14} aria-hidden="true" />
+              </a>
+              {menu === m.label && (
+                <div className="w-nav__drop">
+                  <div className="w-nav__panel">
+                    {m.items.map(item => (
+                      <a key={item.title} href={item.href} onClick={() => setMenu(null)}>
+                        {item.logo && <img src={item.logo} alt="" />}
+                        <span><strong>{item.title}</strong><small>{item.text}</small></span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
           <Link to="/contact">Contact</Link>
         </nav>
         <div className="w-nav__actions">
