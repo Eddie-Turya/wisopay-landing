@@ -135,11 +135,11 @@ function Hero() {
       </div>
 
       <div className="w-wrap w-hero__copy">
-        <span className="w-pill w-pill--yellow">Mobile money payments in Tanzania</span>
-        <h1 className="w-h1">Get paid by every<br />mobile wallet in Tanzania.</h1>
+        <span className="w-pill w-pill--yellow">Mobile money payments in Tanzania and Kenya</span>
+        <h1 className="w-h1">Get paid by mobile money<br />in Tanzania and Kenya.</h1>
         <p className="w-hero__sub">
-          M-Pesa, Airtel Money, Mixx by Yas or HaloPesa: WisoPay sends a USSD prompt to
-          your customer's phone, collects the payment and settles it to your account.
+          In Tanzania, WisoPay sends a USSD prompt to your customer's <span style={{ whiteSpace: 'nowrap' }}>M-Pesa</span>, Airtel Money, Mixx by Yas
+          or HaloPesa wallet, collects the payment and settles it to your account. Kenya (M-PESA) is in early access.
         </p>
         <div className="w-hero__cta">
           <a href={SIGNUP} className="w-btn w-btn--dark w-btn--lg">Create an account</a>
