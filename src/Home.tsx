@@ -90,6 +90,7 @@ export function SiteNav() {
     { ...links[1], items: [
       ...NETWORKS.map(n => ({ title: n.name, text: `${n.by} · Tanzania`, href: '/payment-methods', logo: n.logo })),
       { title: 'M-PESA Kenya', text: 'Early access', href: '/payment-methods', logo: mpesa },
+      { title: 'MTN and Airtel Uganda', text: 'Early access', href: '/payment-methods' },
     ] },
     { ...links[2], items: STEPS.map((st, i) => ({ title: `${i + 1}. ${st.t}`, text: st.d, href: '/how-it-works' })) },
     { ...links[3], items: [
@@ -196,11 +197,11 @@ function Hero() {
       </div>
 
       <div className="w-wrap w-hero__copy">
-        <span className="w-pill w-pill--yellow">Mobile money payments in Tanzania and Kenya</span>
-        <h1 className="w-h1">Get paid by mobile money<br />in Tanzania and Kenya.</h1>
+        <span className="w-pill w-pill--yellow">Mobile money payments in Tanzania, Kenya and Uganda</span>
+        <h1 className="w-h1">Get paid by mobile money<br />in Tanzania, Kenya and Uganda.</h1>
         <p className="w-hero__sub">
           In Tanzania, WisoPay sends a USSD prompt to your customer's <span style={{ whiteSpace: 'nowrap' }}>M-Pesa</span>, Airtel Money, Mixx by Yas
-          or HaloPesa wallet, collects the payment and settles it to your account. Kenya (M-PESA) is in early access.
+          or HaloPesa wallet, collects the payment and settles it to your account. Kenya (M-PESA) and Uganda (MTN, Airtel) are in early access.
         </p>
         <div className="w-hero__cta">
           <a href={SIGNUP} className="w-btn w-btn--dark w-btn--lg">Create an account</a>
@@ -325,7 +326,7 @@ function Overview() {
           <p className="w-lead">
             One WisoPay account and your customers pay with the wallet already on their phone.
             In Tanzania every payment lands in a single balance, and settlements go to your account in TZS.
-            Kenya (M-PESA, in shillings) is in early access.
+            Kenya (M-PESA) and Uganda (MTN, Airtel), in local shillings, are in early access.
           </p>
         </div>
 
@@ -336,7 +337,7 @@ function Overview() {
             <a href={SIGNUP} className="w-btn w-btn--white">Create an account</a>
           </div>
           <ul className="w-ticks w-ticks--light" data-w-stagger>
-            <li>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania; M-PESA in Kenya (early access).</li>
+            <li>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania; M-PESA in Kenya and MTN and Airtel in Uganda (early access).</li>
             <li>Collect through the API, a payment link or a USSD push from the portal.</li>
             <li>Signed webhooks the moment a payment completes.</li>
             <li>Settlement to your merchant wallet, tracked in the portal.</li>
@@ -348,7 +349,7 @@ function Overview() {
             <div className="w-tile__art w-tile__art--dark">
               <div className="w-stat">
                 <b><CountUp to={5} duration={900} /></b>
-                <span>mobile money networks<br />in Tanzania and Kenya</span>
+                <span>mobile money networks<br />in Tanzania, Kenya and Uganda</span>
               </div>
               <div className="w-ring" aria-hidden="true">
                 <svg viewBox="0 0 120 120">
@@ -359,7 +360,7 @@ function Overview() {
               </div>
             </div>
             <h3>Mobile money, every network</h3>
-            <p>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania, M-PESA in Kenya (early access): your customers pay with what they already carry.</p>
+            <p>M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania, M-PESA in Kenya and MTN and Airtel in Uganda (early access): your customers pay with what they already carry.</p>
           </article>
 
           <article className="w-tile">
@@ -539,7 +540,7 @@ function Pricing() {
 
           <article className="w-price w-price--hero">
             <h3>wisopay</h3>
-            <p className="w-price__desc">Collect from every mobile wallet in Tanzania with one account. Kenya, in early access, adds the operator’s fee.</p>
+            <p className="w-price__desc">Collect from every mobile wallet in Tanzania with one account. Kenya and Uganda, in early access, add the operator’s fee.</p>
             <div className="w-price__amt">2 %</div>
             <p className="w-price__unit">per successful payment</p>
             <FeeBearer />
@@ -549,6 +550,7 @@ function Pricing() {
               <li>No monthly fee, no setup fee</li>
               <li>M-Pesa, Airtel Money, Mixx by Yas, HaloPesa (Tanzania)</li>
               <li>M-PESA Kenya in early access</li>
+              <li>MTN and Airtel Uganda in early access</li>
               <li>API, payment links and USSD push</li>
               <li>Signed webhooks and idempotency keys</li>
               <li>Settlement to your merchant wallet</li>
@@ -585,7 +587,7 @@ function Methods() {
           <div className="w-head w-head--light">
             <span className="w-pill w-pill--yellow">Payment methods</span>
             <h2 className="w-h2">Every mobile wallet,<br />one account.</h2>
-            <p className="w-lead">All four mobile money networks in Tanzania, from Dar es Salaam to Kigoma, plus M-PESA in Kenya (early access).</p>
+            <p className="w-lead">All four mobile money networks in Tanzania, from Dar es Salaam to Kigoma, plus M-PESA in Kenya and MTN and Airtel in Uganda (early access).</p>
           </div>
           <div className="w-methods" data-w-stagger>
             {NETWORKS.map(n => (
@@ -598,6 +600,10 @@ function Methods() {
             <Link to="/contact" className="w-method">
               <img src={mpesa} alt="" />
               <div><strong>M-PESA Kenya</strong><small>Early access · ask us</small></div>
+              <span className="w-method__go"><ArrowRight size={18} /></span>
+            </Link>
+            <Link to="/contact" className="w-method">
+              <div><strong>MTN and Airtel Uganda</strong><small>Early access · ask us</small></div>
               <span className="w-method__go"><ArrowRight size={18} /></span>
             </Link>
           </div>
@@ -701,7 +707,7 @@ export function SiteFooter() {
         <div className="w-foot__top">
           <div className="w-foot__brand">
             <Link to="/" className="w-logo w-logo--light"><img src="/logo.png" alt="" /><span>wisopay</span></Link>
-            <p>Mobile money payments for Tanzania and Kenya. M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania; M-PESA in Kenya (early access).</p>
+            <p>Mobile money payments for Tanzania, Kenya and Uganda. M-Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania; M-PESA in Kenya and MTN and Airtel in Uganda (early access).</p>
             <a href={SIGNUP} className="w-btn w-btn--lime">Create an account</a>
           </div>
           <div className="w-foot__cols">
@@ -799,7 +805,7 @@ function SectionPage({ title, lead, children }: { title: string; lead: string; c
 
 export function ProductsPage() {
   return (
-    <SectionPage title="Products" lead="Collect in Tanzania through the API, a payment link or a USSD push, all into one balance. Kenya (M-PESA) is in early access.">
+    <SectionPage title="Products" lead="Collect in Tanzania through the API, a payment link or a USSD push, all into one balance. Kenya (M-PESA) and Uganda (MTN, Airtel) are in early access.">
       <Overview />
       <Tools />
       <Features />
@@ -809,7 +815,7 @@ export function ProductsPage() {
 
 export function PaymentMethodsPage() {
   return (
-    <SectionPage title="Payment methods" lead={'M\u2011Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania. Kenya (M\u2011PESA) is in early access.'}>
+    <SectionPage title="Payment methods" lead={'M\u2011Pesa, Airtel Money, Mixx by Yas and HaloPesa in Tanzania. Kenya (M\u2011PESA) and Uganda (MTN, Airtel) are in early access.'}>
       <Methods />
     </SectionPage>
   )
