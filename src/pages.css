@@ -176,3 +176,16 @@
 /* Shared API docs (src/docs) */
 .p-apidocs { padding-block: 32px 120px; }
 .p-apidocs .p-docs__cta { margin-top: 48px; }
+
+/* ─── Legal pages ─── */
+.legal { padding: 120px 0 80px; }
+.legal__inner { max-width: 760px; }
+.legal__title { font-size: clamp(32px, 5vw, 44px); letter-spacing: -0.02em; margin: 0 0 8px; }
+.legal__meta { color: #6b7280; font-size: 14px; margin: 0 0 24px; }
+.legal__lead { font-size: 17px; line-height: 1.6; margin: 0 0 32px; }
+.legal__section { margin: 0 0 28px; }
+.legal__section h2 { font-size: 20px; margin: 0 0 10px; }
+.legal__section p, .legal__section li { font-size: 16px; line-height: 1.65; color: #374151; }
+.legal__section ul { padding-left: 22px; margin: 8px 0 12px; }
+.legal__foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #374151; }
+.legal a { color: #0a8f64; }

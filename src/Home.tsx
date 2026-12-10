@@ -742,7 +742,7 @@ export function SiteFooter() {
         <div className="w-foot__word" aria-hidden="true">wisopay</div>
         <div className="w-foot__bottom">
           <span>© {new Date().getFullYear()} WisoPay. All rights reserved.</span>
-          <span className="w-foot__legal"><a href="#">Privacy</a><a href="#">Terms</a></span>
+          <span className="w-foot__legal"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></span>
         </div>
       </div>
     </footer>

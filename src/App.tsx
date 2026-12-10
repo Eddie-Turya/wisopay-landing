@@ -6,6 +6,7 @@ import './App.css'
 import Home, { SiteNav, SiteFooter, ProductsPage, PaymentMethodsPage, HowItWorksPage, PricingPage, DevelopersPage } from './Home'
 import './pages.css'
 import { DocsPage, ContactPage, CodeBlock } from './pages'
+import { PrivacyPage, TermsPage } from './legal'
 
 // ─── Sandbox Page ─────────────────────────────────────────────────────────────
 
@@ -231,7 +232,7 @@ function CookieBanner() {
       <div className="cookie-banner__inner">
         <div className="cookie-banner__text">
           <strong>We use cookies</strong>
-          <span> to improve your experience and analyse site traffic. See our <Link to="/contact" className="cookie-banner__link">Privacy Policy</Link> for details.</span>
+          <span> to improve your experience and analyse site traffic. See our <Link to="/privacy" className="cookie-banner__link">Privacy Policy</Link> for details.</span>
         </div>
         <div className="cookie-banner__actions">
           <button className="cookie-banner__decline" onClick={decline}>Decline</button>
@@ -261,6 +262,8 @@ export default function App() {
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/sandbox" element={<SandboxPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/faq" element={<FaqRedirect />} />
       </Routes>
       </div>
