@@ -86,7 +86,7 @@ export function SiteNav() {
 
   // Desktop dropdowns: what each header item holds. Phones use the menu button instead.
   const menus: { label: string; href: string; items: MenuItem[] }[] = [
-    { ...links[0], items: TOOLS.map(t => ({ title: t.name, text: t.tag, href: t.href })) },
+    { ...links[0], items: [...TOOLS.map(t => ({ title: t.name, text: t.tag, href: t.href })), { title: 'Escrow', text: 'Hold money until delivery', href: '/products#escrow' }] },
     { ...links[1], items: [
       ...NETWORKS.map(n => ({ title: n.name, text: `${n.by} · Tanzania`, href: '/payment-methods', logo: n.logo })),
       { title: 'M-PESA Kenya', text: 'Early access', href: '/payment-methods', logo: mpesa },
@@ -446,6 +446,39 @@ function Tools() {
                 : <a href={t.href} className="w-tool__link">{t.cta}</a>}
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const ESCROW_STEPS = [
+  { icon: ShieldCheck, tone: 'dark', name: 'Hold', tag: 'Money waits for delivery', d: 'Hold a completed payment in escrow. The customer knows their money is safe, and it stays in your balance until you deliver.' },
+  { icon: Check, tone: 'lime', name: 'Release', tag: 'Pay out as work is done', d: 'Split the payment into milestones, such as a deposit and a delivery. Release each one to your balance when it’s earned. Unreleased money auto-releases 7 days after delivery.' },
+  { icon: Bell, tone: 'orange', name: 'Dispute', tag: 'Freeze until it’s settled', d: 'If the customer disagrees, open a dispute to freeze the money. Settle it yourself, or ask WisoPay to decide.' },
+]
+
+function Escrow() {
+  return (
+    <section id="escrow" className="w-sec w-sec--white w-sec--tight">
+      <div className="w-wrap">
+        <div className="w-head" data-w-reveal>
+          <span className="w-pill w-pill--yellow">Escrow</span>
+          <h2 className="w-h2">Hold the money until the job is done.</h2>
+          <p className="w-lead">For marketplaces and anyone selling goods or services to people they haven’t met. Available for completed TZS payments.</p>
+        </div>
+        <div className="w-tools" data-w-stagger>
+          {ESCROW_STEPS.map(t => (
+            <article key={t.name} className="w-tool">
+              <span className={`w-tool__icon w-tool__icon--${t.tone}`}><t.icon size={20} /></span>
+              <h3>{t.name}</h3>
+              <p className="w-tool__tag">{t.tag}</p>
+              <p>{t.d}</p>
+            </article>
+          ))}
+        </div>
+        <div className="w-head" data-w-reveal>
+          <Link to="/docs#escrow" className="w-btn w-btn--light w-btn--lg">Read the escrow docs</Link>
         </div>
       </div>
     </section>
@@ -814,6 +847,7 @@ export function ProductsPage() {
     <SectionPage title="Products" lead="Collect in Tanzania through the API, a payment link or a USSD push, all into one balance. Kenya (M-PESA), Uganda (MTN, Airtel) and DR Congo (Airtel, Orange, Vodacom M-Pesa) are in early access.">
       <Overview />
       <Tools />
+      <Escrow />
       <Features />
     </SectionPage>
   )
