@@ -467,7 +467,7 @@ function Escrow() {
           <h2 className="w-h2">Hold the money until the job is done.</h2>
           <p className="w-lead">For marketplaces and anyone selling goods or services to people they haven’t met. Available for completed TZS payments.</p>
         </div>
-        <div className="w-tools" data-w-stagger>
+        <div className="w-tools w-tools--three" data-w-stagger>
           {ESCROW_STEPS.map(t => (
             <article key={t.name} className="w-tool">
               <span className={`w-tool__icon w-tool__icon--${t.tone}`}><t.icon size={20} /></span>
@@ -477,7 +477,7 @@ function Escrow() {
             </article>
           ))}
         </div>
-        <div className="w-head" data-w-reveal>
+        <div className="w-escrow-cta" data-w-reveal>
           <Link to="/docs#escrow" className="w-btn w-btn--light w-btn--lg">Read the escrow docs</Link>
         </div>
       </div>
