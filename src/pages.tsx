@@ -90,8 +90,8 @@ const SUBJECTS = [
 const CHANNELS = [
   { icon: Mail, label: 'Support', value: 'support@wisopay.io', note: 'Integration and account help' },
   { icon: Phone, label: 'WhatsApp', value: '+255 744 447 401', note: 'Quick help from the support team' },
-  { icon: MessageSquare, label: 'Sales', value: 'sales@wisopay.io', note: 'Pricing and high-volume plans' },
-  { icon: Building2, label: 'Partnerships', value: 'partners@wisopay.io', note: 'Platforms and resellers' },
+  { icon: MessageSquare, label: 'Sales', value: 'info@wisopay.io', note: 'Pricing and high-volume plans' },
+  { icon: Building2, label: 'Partnerships', value: 'info@wisopay.io', note: 'Platforms and resellers' },
 ]
 
 const EMPTY = { name: '', email: '', company: '', subject: 'general', message: '' }
