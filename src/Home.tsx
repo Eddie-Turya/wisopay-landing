@@ -768,7 +768,7 @@ export function SiteFooter() {
               <h4>Company</h4>
               <Link to="/contact">Contact</Link>
               <Link to="/faq">FAQ</Link>
-              <a href="mailto:pay@wisopay.com">pay@wisopay.com</a>
+              <a href="mailto:info@wisopay.io">info@wisopay.io</a>
             </div>
           </div>
         </div>
